@@ -1,0 +1,215 @@
+/* --- VARIABEL WARNA NUSANTARA --- */
+:root {
+    --cokelat-sogan: #3E2723;   /* Warna dasar gelap & hangat */
+    --kuning-emas: #D4AF37;     /* Warna mewah/kerajaan */
+    --hijau-zamrud: #00695C;    /* Warna alam/khatulistiwa */
+    --krem-batik: #F5F5DC;      /* Warna latar terang */
+    --putih: #ffffff;
+}
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--krem-batik);
+    color: #333;
+}
+
+/* Tipografi Judul */
+h1, h2, h3, .logo {
+    font-family: 'Cinzel', serif; /* Font bernuansa klasik/sejarah */
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--cokelat-sogan);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--kuning-emas);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+    color: var(--kuning-emas);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--putih);
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--kuning-emas);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(rgba(62, 39, 35, 0.8), rgba(0, 105, 92, 0.6)), url('https://source.unsplash.com/1600x900/?batik,indonesia');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--putih);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--kuning-emas);
+    text-shadow: 2px 2px 4px black;
+}
+
+.btn-utama {
+    padding: 12px 30px;
+    background-color: var(--hijau-zamrud);
+    color: var(--putih);
+    border: 2px solid var(--hijau-zamrud);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-utama:hover {
+    background-color: transparent;
+    border-color: var(--kuning-emas);
+    color: var(--kuning-emas);
+}
+
+/* --- MAIN CONTENT --- */
+.container {
+    padding: 4rem 5%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    color: var(--cokelat-sogan);
+    font-size: 2rem;
+}
+
+.garis-hias {
+    width: 100px;
+    height: 4px;
+    background-color: var(--hijau-zamrud);
+    margin: 10px auto;
+}
+
+.grid-kartu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* --- KARTU ITEM --- */
+.kartu {
+    background: var(--putih);
+    border: 1px solid #ddd;
+    border-top: 5px solid var(--cokelat-sogan);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kartu:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-top-color: var(--kuning-emas);
+}
+
+.ikon-suara {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.kartu h3 {
+    color: var(--hijau-zamrud);
+    margin-bottom: 0.5rem;
+}
+
+.btn-play {
+    margin-top: 1.5rem;
+    padding: 10px 20px;
+    background-color: var(--cokelat-sogan);
+    color: var(--kuning-emas);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-play:hover {
+    background-color: var(--hijau-zamrud);
+    color: var(--putih);
+}
+
+/* --- ANIMASI VISUALIZER (Hanya muncul saat JS aktif) --- */
+.visualizer {
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 10px;
+    opacity: 0.2; /* Redup saat mati */
+}
+
+.visualizer span {
+    width: 5px;
+    background-color: var(--hijau-zamrud);
+    height: 100%;
+    transform: scaleY(0.1);
+    transition: 0.2s;
+}
+
+/* Class 'aktif' ditambahkan oleh JS */
+.kartu.aktif .visualizer {
+    opacity: 1;
+}
+
+.kartu.aktif .visualizer span {
+    animation: gelombang 1s infinite ease-in-out;
+}
+
+.kartu.aktif .visualizer span:nth-child(2) { animation-delay: 0.1s; }
+.kartu.aktif .visualizer span:nth-child(3) { animation-delay: 0.2s; }
+.kartu.aktif .visualizer span:nth-child(4) { animation-delay: 0.3s; }
+.kartu.aktif .visualizer span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes gelombang {
+    0%, 100% { transform: scaleY(0.1); }
+    50% { transform: scaleY(1); }
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--cokelat-sogan);
+    color: var(--kuning-emas);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 5px solid var(--hijau-zamrud);
+}

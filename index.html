@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Suara Indonesia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Suara Nusantara</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#">Galeri Suara</a></li>
+                <li><a href="#">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Museum Suara Indonesia</h1>
+            <p>Dengarkan detak jantung budaya Nusantara dalam harmoni Cokelat Sogan, Emas, dan Zamrud.</p>
+            <button class="btn-utama">Jelajahi Koleksi</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>Koleksi Instrumen & Alam</h2>
+            <div class="garis-hias"></div>
+        </div>
+
+        <div class="grid-kartu">
+            <div class="kartu" id="item-1">
+                <div class="ikon-suara">🎵</div>
+                <h3>Gamelan Jawa</h3>
+                <p>Harmoni perkusi logam yang mengalun lembut dan meditatif.</p>
+                <div class="visualizer">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="btn-play" onclick="putarSuara('item-1')">Putar Suara</button>
+            </div>
+
+            <div class="kartu" id="item-2">
+                <div class="ikon-suara">🎋</div>
+                <h3>Angklung Sunda</h3>
+                <p>Getaran bambu yang menghasilkan nada pentatonis yang riang.</p>
+                <div class="visualizer">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="btn-play" onclick="putarSuara('item-2')">Putar Suara</button>
+            </div>
+
+            <div class="kartu" id="item-3">
+                <div class="ikon-suara">🌊</div>
+                <h3>Ombak Selatan</h3>
+                <p>Gemuruh ombak Pantai Selatan yang mistis dan menenangkan.</p>
+                <div class="visualizer">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="btn-play" onclick="putarSuara('item-3')">Putar Suara</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Museum Suara Indonesia. Warisan Digital Nusantara.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
